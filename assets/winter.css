@@ -1,0 +1,36 @@
+/* Winter 2026 – dezenter Schneefall + Schneemann am Rand. Logik und Ein/Aus-Schalter: assets/winter.js
+   Alles hier greift nur, wenn winter.js die Klasse html.wi-an setzt. */
+.wi-cv{position:fixed;inset:0;width:100%;height:100%;z-index:48;pointer-events:none;opacity:0;transition:opacity 2.4s ease}
+.wi-an .wi-cv.is-on{opacity:1}
+
+/* Schneemann: schaut unten links vom Rand ins Bild, nie über Text oder Knöpfen */
+.wi-sm{position:fixed;left:max(-14px,calc(env(safe-area-inset-left) - 14px));bottom:0;z-index:49;width:var(--wi-w,92px);height:var(--wi-h,138px);margin:0;padding:0;border:0;background:none;cursor:pointer;
+  transform:translateY(105%) rotate(6deg);transform-origin:50% 100%;transition:transform .75s cubic-bezier(.3,1.4,.5,1);-webkit-tap-highlight-color:transparent}
+.wi-sm img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;user-select:none;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(255,208,0,.12))}
+.wi-sm.is-in{transform:translateY(16%) rotate(4deg)}
+.wi-sm.is-in.is-away{transform:translateY(105%) rotate(6deg);transition:transform .5s cubic-bezier(.5,0,.75,0)}
+.wi-sm:focus-visible{outline:2px solid #ffd000;outline-offset:4px;border-radius:14px}
+.wi-sm.is-wave{animation:wi-wave 1.3s cubic-bezier(.45,0,.55,1)}
+@keyframes wi-wave{0%,100%{rotate:0deg}18%{rotate:-7deg}36%{rotate:5deg}54%{rotate:-5deg}72%{rotate:3deg}}
+
+/* Sprechblase */
+.wi-bub{position:absolute;left:calc(100% - 6px);bottom:68%;padding:8px 12px 7px;border-radius:14px 14px 14px 4px;white-space:nowrap;
+  font:600 13px/1.2 var(--body,system-ui),system-ui,sans-serif;letter-spacing:.01em;color:#161b21;background:#f4f7f8;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.6),inset 0 -2px 0 rgba(0,0,0,.06);opacity:0;transform:translate(-8px,8px) scale(.6);transform-origin:0 100%;
+  transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.wi-bub b{color:#b08f00;font-weight:800}
+.wi-sm.is-talk .wi-bub{opacity:1;transform:none}
+
+/* Schnee-Puff beim Antippen */
+.wi-puff{position:fixed;z-index:49;width:0;height:0;pointer-events:none}
+.wi-puff i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:#fff;opacity:.95;
+  box-shadow:0 0 6px rgba(255,255,255,.7);animation:wi-puff .95s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes wi-puff{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+@media (max-width:700px){.wi-sm{--wi-w:66px;--wi-h:99px}.wi-bub{font-size:12px;padding:7px 10px 6px}}
+@media (prefers-reduced-motion:reduce){
+  .wi-sm,.wi-sm.is-in.is-away,.wi-bub{transition:none}
+  .wi-sm.is-wave,.wi-puff i{animation:none}
+}
+@media print{.wi-cv,.wi-sm,.wi-puff{display:none!important}}

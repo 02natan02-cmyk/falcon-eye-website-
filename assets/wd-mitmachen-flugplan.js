@@ -99,7 +99,7 @@
     setText(msgEl, d.msg.slice(0, 140));
     /* Kontaktknöpfe leuchten auf */
     [[cTel, !!d.tel], [cMail, !!d.mail]].forEach(function (x) { var was = x[0].classList.contains('on'); x[0].classList.toggle('on', x[1]); if (anim && x[1] && !was) pop(x[0]); });
-    /* Code (z. B. BlackFriday45 aus dem Angebot) */
+    /* Code-Stempel: ruht, solange das Formular kein Code-Feld hat (Black Friday beendet, 10.12.2026) */
     fp.classList.toggle('has-code', !!d.code);
     if (d.code) setText(codeEl, d.code.slice(0, 24) + ' ✓');
     if (anim && (d.firma !== p.firma || d.branche !== p.branche || d.msg !== p.msg)) scan();
@@ -217,7 +217,7 @@
       if (btn.disabled) { fp.classList.add('is-sending'); setText(stEl, 'Startfreigabe …'); }
       else if (fp.classList.contains('is-sending')) { fp.classList.remove('is-sending'); if (!form.classList.contains('is-sent')) render(false); }
     }).observe(btn, { attributes: true, attributeFilter: ['disabled'] });
-    /* Code wird von außen gesetzt (Angebot „Platz sichern“, Code kopieren, ?code=) */
+    /* Code-Feld (nur falls wieder eines eingebaut wird) */
     var codeWrap = E.code && E.code.closest('.af-f');
     if (codeWrap) new MutationObserver(function () { render(true); }).observe(codeWrap, { attributes: true, attributeFilter: ['class'] });
   }

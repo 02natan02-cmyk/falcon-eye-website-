@@ -8,16 +8,6 @@
 .lp-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .lp-ico{width:1em;height:1em;flex:none}
 
-/* ---------- Held: Black-Friday-Chip ---------- */
-.bf-chip{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(22,27,33,.72);border:1px solid rgba(255,208,0,.55);color:var(--wing);text-decoration:none;font:500 15px/1.2 var(--body);box-shadow:0 0 0 0 rgba(255,208,0,.0);transition:background .25s,border-color .25s,transform .25s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.bf-chip:hover{background:rgba(255,208,0,.12);border-color:var(--signal);transform:translateY(-2px)}
-.bf-chip b{font:900 22px/1 var(--display);color:var(--signal);letter-spacing:.01em}
-.bf-chip code{font:400 14px/1 var(--osd);letter-spacing:.06em;color:var(--signal);background:rgba(255,208,0,.1);border:1px dashed rgba(255,208,0,.5);padding:4px 7px;border-radius:6px}
-.bf-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--rec);animation:wdrec 1.2s steps(2) infinite}
-.bf-chip .when{color:var(--text-2);font:400 13px/1 var(--osd);letter-spacing:.08em}
-@media (max-width:520px){.bf-chip{flex-wrap:wrap;gap:6px 9px;font-size:14px;padding:8px 14px 8px 11px}.bf-chip .when{flex-basis:100%;padding-left:18px}}
-html[data-bf="over"] .bf-only{display:none!important}
-html:not([data-bf="over"]) .bf-after{display:none!important}
 
 /* =====================================================================
    FLUGROUTE – die Referenzen als FPV-Flug
@@ -244,9 +234,7 @@ html:not([data-bf="over"]) .bf-after{display:none!important}
 }
 .flr-paused .flr-floor i,.flr-paused .flr-pin,.flr-paused .flr-rig.on .flr-view img{animation-play-state:paused}
 
-/* ANGEBOT (#angebot): eigene Datei assets/wd-bf.css. Hier bleibt nur die Kopier-Meldung von landing.js. */
-.bf-copied{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));z-index:80;padding:12px 18px;border-radius:999px;background:var(--ok);color:#03210f;font:700 15px/1 var(--body);transform:translate(-50%,20px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
-.bf-copied.on{opacity:1;transform:translate(-50%,0)}
+/* ANGEBOT (#angebot): eigene Datei assets/wd-angebot.css. */
 
 /* =====================================================================
    RUNDUM – alles aus einer Hand (Umlaufbahn)
@@ -448,7 +436,6 @@ html:not([data-bf="over"]) .bf-after{display:none!important}
 .af-f input:focus,.af-f select:focus,.af-f textarea:focus{border-color:var(--signal);box-shadow:0 0 0 3px rgba(255,208,0,.18)}
 .af-f input::placeholder,.af-f textarea::placeholder{color:#8b959d}
 .af-f.bad input{border-color:var(--rec)}
-.af-code input{font-family:var(--osd);letter-spacing:.06em;text-transform:none}
 .af-code.filled input{border-color:var(--signal);background:rgba(255,208,0,.08);color:var(--signal)}
 .af-bot{display:none}
 .af .btn{width:100%;margin-top:4px}

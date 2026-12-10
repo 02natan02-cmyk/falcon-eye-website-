@@ -152,27 +152,9 @@
     wen: {
       play: function (el, q, tl) {
         tl.from(q('.v-kind'), { scale: 0, opacity: 0, transformOrigin: '50% 50%', stagger: .12, duration: .45, ease: 'back.out(2.4)' }, 0);
-        tl.from(q('.v-seat'), { scale: 0, opacity: 0, transformOrigin: '50% 50%', stagger: .07, duration: .3, ease: 'back.out(3)' }, .75);
-        tl.from(q('.v-sc2'), { opacity: 0, y: 6, duration: .4 }, 1.95);
       }
     }
   };
-
-  /* Plätze aus daten/plaetze.json (dieselbe Quelle wie der Zähler weiter oben) */
-  var seatsDone = false;
-  function loadSeats() {
-    if (seatsDone) return; seatsDone = true;
-    var el = sec.querySelector('.v-wen');
-    if (!el || !window.fetch) return;
-    fetch('daten/plaetze.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) {
-      var total = Math.min(15, +j.gesamt || 15), taken = Math.max(0, Math.min(total, +j.vergeben || 0));
-      [].forEach.call(el.querySelectorAll('.v-seat'), function (c, i) {
-        if (i >= total) c.style.display = 'none';
-        c.classList.toggle('is-taken', i < taken);
-      });
-      el.querySelector('[data-seats]').textContent = (total - taken) + ' von ' + total + ' Plätzen frei · bis Black Friday';
-    }).catch(function () { var t = el.querySelector('[data-seats]'); if (t) t.textContent = 'Plätze bis Black Friday'; });
-  }
 
   /* ---------- Szene starten und aufräumen ---------- */
   function stopViz(d) {
@@ -183,7 +165,6 @@
   function playViz(d) {
     var k = d.dataset.k, v = V[k], viz = d.querySelector('.wdm-viz');
     if (!v || !viz) return;
-    if (k === 'wen') loadSeats();
     stopViz(d);
     if (reduce || !G) return;
     d._ctx = G.context(function () {

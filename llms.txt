@@ -18,7 +18,6 @@ Kontakt: info@falcon-eye.de · Telefon und WhatsApp 0151 56743442 · Römerstr. 
 - Erster Entwurf kostenlos – erst sehen, dann entscheiden. Den Preis nennt Falcon Eye nach dem Entwurf.
 - Komplett in 7 Tagen live: Seite, E-Mail und Formulare.
 - Neue Seiten von Falcon Eye kommen ohne PHP, ohne Datenbank und ohne Plugins aus.
-- Black Friday vom 27.10. bis 27.11.2026: 45 % auf den Einmalpreis mit dem Code BlackFriday45 – nur für ausgewählte Firmen, 15 Plätze.
 
 ## FPV-Drohnenfilme
 

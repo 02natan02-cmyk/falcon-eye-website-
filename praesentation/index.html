@@ -435,9 +435,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .b svg{width:19px;height:19px;flex:none}
 .b.cta{grid-column:1/-1;min-height:58px;background:var(--signal);border-color:var(--signal);color:#000;font-size:17px;box-shadow:0 0 0 5px rgba(255,208,0,.14),0 14px 40px -12px rgba(255,208,0,.7);animation:gp 2.4s ease-in-out 1.2s infinite}
 .b.wa{background:var(--wa);border-color:var(--wa);color:#04210f}
-.bf{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border-radius:10px;border:1px dashed rgba(255,208,0,.5);background:rgba(255,208,0,.07);font:12px/1.35 var(--osd);letter-spacing:.04em;color:var(--wing);text-align:center}
-.bf b{color:var(--signal);font-weight:400}
-.bf[hidden]{display:none}
+
+
+
 .go-on{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;font:13px var(--osd);color:var(--muted);letter-spacing:.04em}
 .go-on #cdt{flex:1;min-width:0}
 .go-on .cd{order:3;flex:1 0 100%;height:3px;border-radius:2px;background:rgba(230,236,236,.15);overflow:hidden}
@@ -588,7 +588,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <a class="b" id="tel" href="tel:+4915156743442"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</a>
         <button class="b" id="share" type="button" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0-12-4 4m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Präsentation teilen</button>
       </div>
-      <p class="bf" id="bf"><span><b>Black Friday:</b> −45 % auf den Einmalpreis · Code <b>BlackFriday45</b> · bis 27.11.</span></p>
       <div class="go-on" id="goon"><span id="cdt">Zur Webdesign-Seite in 20 s</span><span class="cd"><b id="cdb"></b></span><button type="button" id="stay">Hier bleiben</button></div>
       <button class="again" type="button" id="again">Nochmal abspielen</button>
     </div>
@@ -629,14 +628,10 @@ var NREF = REEL.length + EX.length;
 var CHAP = ['Willkommen','Versprechen','Referenzen','Was alles geht','Und jetzt Sie','Ihre Website'];
 var TARGET = 'https://falcon-eye.de/webdesign';
 var SHARE_URL = 'https://falcon-eye.de/praesentation/';
-var BF_ENDE = Date.UTC(2026, 10, 27, 22, 59, 59);   // 27.11.2026, 23:59:59 Uhr deutscher Zeit
-var BF_START = Date.UTC(2026, 9, 26, 23, 0, 0);     // 27.10.2026, 00:00 Uhr deutscher Zeit (vorher: „ab 27.10.“)
 var CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m3 8.5 3 3 7-7"/></svg>';
 
 var app=document.getElementById('app'), $=function(id){return document.getElementById(id)};
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(Date.now() > BF_ENDE) $('bf').hidden = true;
-else if(Date.now() < BF_START){ var bfb = $('bf').querySelector('b'); if(bfb) bfb.textContent = 'Black Friday ab 27.10.:'; }
 
 /* ---------- Laden: Ton zuerst (und gleich entpacken), dann die Clips der ersten Szenen, der Rest im Hintergrund ---------- */
 var AUDIO = ['audio/stimme_a.mp3','audio/musik_inst.mp3','audio/musik_gesang.mp3','audio/stimme_m.mp3','audio/stimme_b.mp3'];

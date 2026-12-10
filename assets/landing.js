@@ -1,13 +1,10 @@
-/* Falcon Eye – Landingpage Webdesign: Angebot, Rundum, KI, Ablauf, Fragen, Anfrage.
-   Black Friday: 27.10.2026 00:00 bis 27.11.2026 23:59 (Europe/Berlin, MEZ). Zähler: daten/plaetze.json (von Hand pflegen). */
+/* Falcon Eye – Landingpage Webdesign: Angebot, Rundum, KI, Ablauf, Fragen, Anfrage. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const G = window.gsap;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PHONE = '4915156743442';
   const FORM_KEY = 'd55d3073-461f-4aad-b190-36db4d7bcbb9'; // Web3Forms, an info@falcon-eye.de gebunden (wie kontakt.html)
-  const CODE = 'BlackFriday45';
-  const START = Date.parse('2026-10-27T00:00:00+01:00'), END = Date.parse('2026-11-27T23:59:59+01:00');
   const pad = n => String(n).padStart(2, '0');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const onView = (el, fn, opt) => {
@@ -18,57 +15,20 @@
   };
   const once = (el, fn, th) => onView(el, (v, io) => { if (v) { io && io.disconnect(); fn(); } }, { threshold: th || .3 });
 
-  /* ---------- Black-Friday-Phase ---------- */
-  const phase = () => { const t = Date.now(); return t < START ? 'pre' : t <= END ? 'live' : 'over'; };
-  let ph = phase();
-  const setPhase = () => {
-    ph = phase();
-    document.documentElement.dataset.bf = ph;
-    $$('[data-bf-when]').forEach(el => { el.textContent = ph === 'pre' ? 'ab 27.10.' : '27.10.–27.11.'; });
-    $$('[data-bf-label]').forEach(el => { el.textContent = ph === 'pre' ? 'Start in' : 'Endet in'; });
-    $$('[data-bf-at]').forEach(el => { el.textContent = ph === 'pre' ? '27.10. · 0:00 Uhr' : '27.11. · 23:59 Uhr'; });
-  };
-  setPhase();
-
   /* ---------- Formular-Helfer (auch für Angebot und KI) ---------- */
   const form = $('#anfrage');
-  const codeF = form && form.elements.code;
-  function setCode(v) { if (!codeF) return; codeF.value = v; codeF.closest('.af-f').classList.toggle('filled', !!v); }
   function prefill(o) {
     if (!form) return;
-    if (o.code !== undefined && ph !== 'over') setCode(o.code);
     if (o.msg && !form.elements.nachricht.value.trim()) form.elements.nachricht.value = o.msg;
     if (o.firma && !form.elements.firma.value.trim()) form.elements.firma.value = o.firma;
   }
-  try {
-    const u = new URL(location.href), c = u.searchParams.get('code');
-    if (c && /^[\w-]{3,30}$/.test(c)) setCode(c);
-  } catch (e) { }
   function toForm() {
     const tgt = $('#entwurf'); if (!tgt) return;
     const top = $('.top'), y = tgt.getBoundingClientRect().top + scrollY - ((top ? top.offsetHeight : 66) + 10);
     if (window.FE && window.FE.lenis) window.FE.lenis.scrollTo(y, { duration: reduce ? 0 : 1.1 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     setTimeout(() => { const n = form && form.elements.name; if (n && !n.value) n.focus({ preventScroll: true }); }, reduce ? 50 : 1200);
   }
-  const toast = (() => {
-    let el = null, t = 0;
-    return msg => {
-      if (!el) { el = document.createElement('div'); el.className = 'bf-copied'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-      el.textContent = msg; el.classList.add('on'); clearTimeout(t); t = setTimeout(() => el.classList.remove('on'), 2200);
-    };
-  })();
-  function copyCode() {
-    const ok = () => toast('Code kopiert: ' + CODE);
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(CODE).then(ok, () => fallbackCopy() && ok());
-    else if (fallbackCopy()) ok();
-    setCode(CODE);
-  }
-  function fallbackCopy() {
-    try { const t = document.createElement('textarea'); t.value = CODE; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(t); t.select(); const r = document.execCommand('copy'); t.remove(); return r; } catch (e) { return false; }
-  }
-
-  /* ANGEBOT (#angebot): eigene Datei assets/wd-bf.js (Stempel, Klappzahlen, Plätze, Rubbellos, Karten). */
-  $$('[data-copy-code]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); copyCode(); }));
+  /* ANGEBOT (#angebot): eigene Datei assets/wd-angebot.js (Vorteils-Karten, Sprung zum Formular). */
   $$('[data-drone-ask]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); prefill({ msg: 'Ich interessiere mich auch für einen Drohnenflug durch meinen Betrieb.' }); toForm(); }));
 
   /* =====================================================================
@@ -248,12 +208,11 @@
   if (form) {
     const err = $('.af-err', form), btn = $('button[type=submit]', form), doneBox = $('.af-done', form);
     const val = n => (form.elements[n] ? form.elements[n].value.trim() : '');
-    const text = d => `Hallo Falcon Eye,\n\nich hätte gern einen kostenlosen Website-Entwurf${d.fpv ? ' – und einen Drohnenfilm dazu (Film und Website aus einer Hand)' : ''}.\n\nName: ${d.name}\nFirma: ${d.firma || '–'}\nTelefon/WhatsApp: ${d.tel || '–'}\nE-Mail: ${d.mail || '–'}\nBranche: ${d.branche || '–'}\nCode: ${d.code || '–'}${d.quelle ? '\nAufmerksam geworden über: ' + d.quelle : ''}\n\n${d.msg || ''}`;
-    if (codeF) codeF.addEventListener('input', () => codeF.closest('.af-f').classList.toggle('filled', !!codeF.value.trim()));
+    const text = d => `Hallo Falcon Eye,\n\nich hätte gern einen kostenlosen Website-Entwurf${d.fpv ? ' – und einen Drohnenfilm dazu (Film und Website aus einer Hand)' : ''}.\n\nName: ${d.name}\nFirma: ${d.firma || '–'}\nTelefon/WhatsApp: ${d.tel || '–'}\nE-Mail: ${d.mail || '–'}\nBranche: ${d.branche || '–'}${d.quelle ? '\nAufmerksam geworden über: ' + d.quelle : ''}\n\n${d.msg || ''}`;
     form.addEventListener('submit', e => {
       e.preventDefault();
       $$('.af-f.bad', form).forEach(f => f.classList.remove('bad'));
-      const d = { name: val('name'), firma: val('firma'), tel: val('telefon'), mail: val('email'), branche: val('branche'), quelle: val('quelle'), msg: val('nachricht'), code: val('code'), fpv: !!(form.elements.fpv && form.elements.fpv.checked) };
+      const d = { name: val('name'), firma: val('firma'), tel: val('telefon'), mail: val('email'), branche: val('branche'), quelle: val('quelle'), msg: val('nachricht'), fpv: !!(form.elements.fpv && form.elements.fpv.checked) };
       const bad = (n, m) => { const f = form.elements[n]; if (f) { f.closest('.af-f').classList.add('bad'); f.focus(); } err.textContent = m; };
       if (!d.name) return bad('name', 'Bitte tragen Sie Ihren Namen ein.');
       if (!d.tel && !d.mail) return bad('telefon', 'Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an, damit wir antworten können.');
@@ -273,8 +232,8 @@
       fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: FORM_KEY, subject: 'Website-Anfrage über falcon-eye.de' + (d.fpv ? ' · mit Drohnenfilm' : '') + (d.code ? ' · Code ' + d.code : '') + (d.firma ? ' · ' + d.firma : ''), from_name: 'falcon-eye.de/webdesign',
-          name: d.name, replyto: d.mail || undefined, Firma: d.firma || '–', 'Telefon/WhatsApp': d.tel || '–', 'E-Mail': d.mail || '–', Branche: d.branche || '–', Nachricht: d.msg || '–', Code: d.code || '–', 'Aufmerksam geworden über': d.quelle || '–', Drohnenfilm: d.fpv ? 'Ja, Film und Website zusammen' : 'Nein', Seite: location.href.split('#')[0]
+          access_key: FORM_KEY, subject: 'Website-Anfrage über falcon-eye.de' + (d.fpv ? ' · mit Drohnenfilm' : '') + (d.firma ? ' · ' + d.firma : ''), from_name: 'falcon-eye.de/webdesign',
+          name: d.name, replyto: d.mail || undefined, Firma: d.firma || '–', 'Telefon/WhatsApp': d.tel || '–', 'E-Mail': d.mail || '–', Branche: d.branche || '–', Nachricht: d.msg || '–', 'Aufmerksam geworden über': d.quelle || '–', Drohnenfilm: d.fpv ? 'Ja, Film und Website zusammen' : 'Nein', Seite: location.href.split('#')[0]
         })
       }).then(r => r.json()).then(j => finish(!!j.success)).catch(() => finish(false)).finally(() => { btn.disabled = false; btn.textContent = old; });
     });
