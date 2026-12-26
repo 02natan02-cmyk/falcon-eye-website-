@@ -102,6 +102,7 @@
   const tagCls = () => { tagR.classList.toggle('live', tagR.textContent === 'Live'); }; tagCls();
   function nextSite() {
     si = (si + 1) % SITES.length; const [f, n, t] = SITES[si], o = imgs[1 - ic], src = 'media/wd/' + f + '_d.webp?v=4';
+    o.alt = 'Website ' + n;
     const swap = () => { o.classList.add('on'); imgs[ic].classList.remove('on'); ic = 1 - ic; capR.textContent = n; tagR.textContent = t; tagCls(); ambR.style.setProperty('--amb', U(src)); sweep.classList.remove('go'); void sweep.offsetWidth; sweep.classList.add('go'); };
     if (o.getAttribute('src') === src && o.complete) swap(); else { o.onload = swap; o.src = src; }
     const pre = new Image(); pre.src = 'media/wd/' + SITES[(si + 1) % SITES.length][0] + '_d.webp?v=4';
